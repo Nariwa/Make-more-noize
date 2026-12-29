@@ -20,7 +20,6 @@
                 const min = Number(input.min);
                 const progress = (value - min) / (Number(input.max) - min);
 
-                // Закрашенная часть дорожки заканчивается в центре бегунка шириной 1vw.
                 slider.style.setProperty("--fill", `calc(0.5vw + (100% - 1vw) * ${progress})`);
 
                 if (input.dataset.unit === "%") {
@@ -78,7 +77,6 @@
             input.addEventListener("pointermove", (event) => {
                 if (!drag || event.pointerId !== drag.id || input.disabled) return;
 
-                // Движение вправо или вверх на 14 пикселей даёт один шаг.
                 const distance = event.clientX - drag.x + drag.y - event.clientY;
                 const steps = Math.round(distance / 14);
                 const value = clamp(drag.value + steps * Number(input.step), 0, 1);

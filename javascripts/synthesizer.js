@@ -186,7 +186,6 @@
     }
 
     function readEnvelope(panel) {
-        // У центрального канала нет ручек Attack и Decay.
         const attack = panel.querySelector('[name="attack"]')?.valueAsNumber ?? 0.5;
         const decay = panel.querySelector('[name="decay"]')?.valueAsNumber ?? 0.5;
         const sustain = panel.querySelector('[name="sustain"]').valueAsNumber;
@@ -235,7 +234,6 @@
         const duration = frames / context.sampleRate;
         const type = wave === "pulse" ? "square" : wave;
 
-        // Во втором проходе уже слышны затухающие ноты с конца первого.
         const offline = new OfflineAudioContext(1, frames * 2, context.sampleRate);
 
         for (let cycle = 0; cycle < 2; cycle++) {
@@ -302,7 +300,6 @@
         if (!batch.length) return;
         const revision = renderRevision;
         const buffers = await Promise.all(batch.map(buildChannelLoop));
-        // За время расчёта пользователь мог снова изменить настройки.
         if (revision !== renderRevision) return;
 
         const when = context.currentTime + 0.02;

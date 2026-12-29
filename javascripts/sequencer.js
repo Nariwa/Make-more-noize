@@ -38,7 +38,6 @@
             bars = [rhythms[Number(rhythm.value) - 1]];
         }
 
-        // При нечётном числе нот чередование замыкается за два прохода.
         const count = bars.flat().length;
         if (count % 2 === 1) bars = bars.concat(bars);
 
